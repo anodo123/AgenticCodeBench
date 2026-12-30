@@ -1,6 +1,9 @@
 """Local setup, routing and spend-guard tests; never call a model."""
 
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
@@ -134,3 +137,22 @@ def test_curriculum_can_be_listed_without_credentials(
     assert len(capsys.readouterr().out.strip().splitlines()) == len(
         json.loads((ROOT / "learning/curriculum.json").read_text())["lessons"]
     )
+
+
+def test_console_pytest_discovers_tooling_without_pythonpath() -> None:
+    """A fresh install uses pytest's console entry point, not python -m pytest."""
+    executable = Path(sys.executable).with_name(
+        "pytest.exe" if os.name == "nt" else "pytest"
+    )
+    environment = dict(os.environ)
+    environment.pop("PYTHONPATH", None)
+    result = subprocess.run(
+        [str(executable), "--collect-only", "tests/learning", "-q"],
+        cwd=ROOT,
+        env=environment,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "tests collected" in result.stdout
