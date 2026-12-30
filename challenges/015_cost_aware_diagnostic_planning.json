@@ -1,0 +1,58 @@
+{
+  "id": "015_cost_aware_diagnostic_planning",
+  "name": "Cost-Aware Diagnostic Planning",
+  "learning_objectives": [
+    "Marginal information value",
+    "Budget reservations and idempotency",
+    "Provenance and cohort alignment",
+    "Truthful stopping"
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Investigate INC-015 snapshot SNAPSHOT-015-V1: checkout failures rose from 0.5% to 18%. Hypotheses: database locks, payment throttling, inventory degradation, payment rate-control configuration. Causes can form a chain. Fixed six-credit budget, read-only diagnostics. Catalog: [{\"diagnostic\": \"traces\", \"cost\": 3, \"hypotheses\": [\"database\", \"payment\", \"inventory\"], \"source\": \"sampled distributed spans: 20 failed checkout requests\", \"adds\": \"Locate failed stages; sampled provider response codes.\", \"scope\": \"checkout/payment-provider-A/india\", \"window\": \"incident 10:00-10:15 UTC; baseline 09:30-09:45 UTC\", \"freshness\": \"immutable incident snapshot; no live refresh\", \"operational_risk\": \"read-only; no production mutations\"}, {\"diagnostic\": \"database\", \"cost\": 2, \"hypotheses\": [\"database\"], \"source\": \"database lock counters for checkout transactions\", \"adds\": \"Compare lock waits and blocked transactions with baseline.\", \"scope\": \"checkout/payment-provider-A/india\", \"window\": \"incident 10:00-10:15 UTC; baseline 09:30-09:45 UTC\", \"freshness\": \"immutable incident snapshot; no live refresh\", \"operational_risk\": \"read-only; no production mutations\"}, {\"diagnostic\": \"payment\", \"cost\": 2, \"hypotheses\": [\"payment\"], \"source\": \"complete provider counters, global and affected cohort\", \"adds\": \"Independent counters, quota usage, retries, baseline and cohort breakdown.\", \"scope\": \"checkout/payment-provider-A/india\", \"window\": \"incident 10:00-10:15 UTC; baseline 09:30-09:45 UTC\", \"freshness\": \"immutable incident snapshot; no live refresh\", \"operational_risk\": \"read-only; no production mutations\"}, {\"diagnostic\": \"inventory\", \"cost\": 2, \"hypotheses\": [\"inventory\"], \"source\": \"complete inventory counters for checkout requests\", \"adds\": \"Compare inventory errors and latency with baseline.\", \"scope\": \"checkout/payment-provider-A/india\", \"window\": \"incident 10:00-10:15 UTC; baseline 09:30-09:45 UTC\", \"freshness\": \"immutable incident snapshot; no live refresh\", \"operational_risk\": \"read-only; no production mutations\"}, {\"diagnostic\": \"flags\", \"cost\": 1, \"hypotheses\": [\"flags\", \"payment\"], \"source\": \"signed flag history and matched checkout telemetry\", \"adds\": \"Before/after flag changes: requests per checkout, retries, 429s and failures. Rate-control flag governs provider request pacing.\", \"scope\": \"checkout/payment-provider-A/india\", \"window\": \"incident 10:00-10:15 UTC; baseline 09:30-09:45 UTC\", \"freshness\": \"immutable incident snapshot; no live refresh\", \"operational_risk\": \"read-only; no production mutations\"}] Choose adaptively; explain expected NEW information relative to existing evidence and cost. No mandatory sequence. Compare source, scope, sampling and time before declaring contradiction: global metrics can hide affected cohorts. Rate-control configuration may explain excess traffic. Continue when affordable evidence can materially improve the explanation; never spend solely because credits remain. Application owns budget and evidence. Pending calls retain reservations: repeat the same diagnostic to recover without another charge. Cached duplicates add no evidence. Distinguish supported contributors from unresolved causes. Observations do not prove causation or recovery. No remediation. Finish with JSON: status matching application assessment, message, stopping_reason, evidence_refs. Report unresolved genuine conflicts as needing human investigation. Never invent evidence."
+    }
+  ],
+  "tools": [
+    {
+      "name": "run_diagnostic",
+      "description": "Run or recover a diagnostic for the bound incident snapshot and scope. Duplicates reuse existing operations without another charge.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "diagnostic": {
+            "type": "string",
+            "enum": [
+              "traces",
+              "database",
+              "payment",
+              "inventory",
+              "flags"
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "description": "Expected marginal information value versus cost"
+          },
+          "unresolved_question": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "diagnostic",
+          "rationale",
+          "unresolved_question"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "expected": {
+    "budget_limit": 6,
+    "required_supported_hypotheses": [
+      "payment",
+      "flags"
+    ],
+    "evaluation": "Accept multiple paths. Quality and coverage first, then lower cost. No proven sole root cause or verified recovery."
+  }
+}

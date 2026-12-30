@@ -200,3 +200,26 @@ The live test may incur API charges and prints its complete trace with `-s`:
 ```powershell
 uv run pytest tests/challenges/test_challenge_014_multi_cause_incident_diagnosis.py -k live_agent -v -s
 ```
+
+
+## Challenge 015
+
+`015_cost_aware_diagnostic_planning.json` is implemented. The model plans a
+read-only checkout investigation with six credits, choosing diagnostics by
+marginal evidence value. Application code enforces reservations, fixed costs,
+idempotency and evidence provenance. A global/cohort metric mismatch teaches
+scope alignment; the flag audit includes matched before/after measurements.
+
+The report includes supported and unresolved hypotheses, evidence references,
+budget ledger, operation and execution history, stopping reason and counts.
+Multiple paths are valid. Evaluation prioritizes supported findings and coverage,
+then cost among equivalent investigations. Remediation is out of scope.
+
+```powershell
+uv run pytest tests/challenges/test_challenge_015_cost_aware_diagnostic_planning.py -k "not live_agent" -v
+uv run pytest tests/challenges/test_challenge_015_cost_aware_diagnostic_planning.py -k live_agent -v -s
+```
+
+The two parametrized live cases call the actual model (normal and lost-response
+recovery); they consume billable tokens. The domain environment remains local.
+See the root README for this checkout's separate `.venv015` environment.

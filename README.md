@@ -4,7 +4,7 @@ A code-first learning and benchmarking repository for agent engineering: **LeetC
 
 Read a problem, implement agent behavior, run its evaluator, understand failures, and improve the code. The learner writes orchestration, not just prompts. Progressively harder challenges reveal why agent runtimes need tool selection, loops, stopping conditions, and failure handling.
 
-This is an early-stage repository, not a hosted submission platform. **Challenges 001-014 are implemented.**
+This is an early-stage repository, not a hosted submission platform. **Challenges 001-015 are implemented.**
 
 ## Purpose
 
@@ -593,7 +593,7 @@ model calls. Challenges 008-012 have offline evaluators.
 
 ## Current limitations
 
-- Challenges 001-014 are implemented.
+- Challenges 001-015 are implemented.
 - The executor returns the first function call. It does not execute all calls or enforce exactly one call.
 - A response with no function call causes the solution to raise `RuntimeError`.
 - Challenge implementations intentionally repeat orchestration rather than sharing a generic runtime.
@@ -610,7 +610,7 @@ Add mechanisms when challenges require them, not merely because a production run
 
 ## Tentative progression
 
-Challenges 001-014 are implemented. Later entries are plans, not existing features or an immutable specification.
+Challenges 001-015 are implemented. Later entries are plans, not existing features or an immutable specification.
 
 | Challenge | Capability | Status |
 | --- | --- | --- |
@@ -663,3 +663,47 @@ Different challenges may need different lifecycles. Single-tool execution stops 
 ## License
 
 MIT; see [LICENSE](LICENSE).
+
+
+## Challenge 015: Cost-Aware Diagnostic Planning
+
+Investigate 18% checkout failures with a fixed six-credit diagnostic budget.
+The model chooses among traces (3), database/payment/inventory metrics (2 each),
+and a feature-flag impact audit (1). Catalog metadata exposes evidence scope,
+source, sampling, freshness, risk, and expected additional information. There is
+no required sequence. A healthy global payment aggregate must be distinguished
+from throttling in the affected cohort; flag history includes matched before
+and after metrics, with observational causal limitations.
+
+`core/diagnostic_tools.py` owns the per-investigation ledger, atomic reservations,
+idempotent simulated service, duplicate cache, trusted evidence and hypothesis
+assessment. A lost response retains reserved credits; repeating the diagnostic
+recovers the original operation without another charge. This state is in memory,
+not durable across process restarts. Scope and snapshot are application-bound.
+No remediation or extra credits are available. Supported findings do not imply
+that every hypothesis is resolved or recovery has been verified. Unreconciled
+operations at a loop limit escalate for review.
+
+The solution returns evidence, hypotheses, ledger, operation records, execution
+steps, model/tool counts, and a model-generated final explanation and stopping
+reason. Debug output includes complete observable Responses API responses,
+usage, response chains, tool arguments/results, ledger transitions and final
+reports. Natural-language causal precision still requires review; deterministic
+policy bounds structured findings but does not prove arbitrary prose correct.
+
+The evaluator accepts multiple diagnostic paths. It scores evidence quality,
+then coverage, then lower credit spend for equivalent findings and coverage.
+Live evaluations use the real configured model against local diagnostic systems;
+one exercises a committed operation whose response is lost. They are billable.
+Run with `-s` to inspect full traces. Local tests exercise budget exhaustion,
+instance isolation, duplicate requests, timeout reservations and reconciliation.
+
+This checkout's copied `.venv` points to an unavailable Python installation.
+A separate `.venv015` was created with Python 3.12 and the locked dev dependencies:
+
+```powershell
+.venv015/Scripts/python.exe -m pytest tests/challenges/test_challenge_015_cost_aware_diagnostic_planning.py -k "not live_agent" -v
+.venv015/Scripts/python.exe -m pytest tests/challenges/test_challenge_015_cost_aware_diagnostic_planning.py -k live_agent -v -s
+```
+
+In a working uv environment, use `uv run pytest` with the same arguments.

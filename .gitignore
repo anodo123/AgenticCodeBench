@@ -59,3 +59,7 @@ Desktop.ini
 
 # Local tooling files
 .pyright/
+
+# Local Challenge 015 verification environment
+.venv015/
+.uv-cache/
