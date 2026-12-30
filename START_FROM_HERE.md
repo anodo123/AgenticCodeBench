@@ -1,7 +1,7 @@
 # Start from here
 
-**Open Codex (or another coding assistant) in the folder where you want to
-learn. Paste the prompt below. Let the assistant handle project setup.**
+**Open your preferred coding environment or AI coding assistant in the folder
+where you want to learn. Paste the prompt below. Let the assistant handle setup.**
 You do not need to install this project's Python dependencies first.
 
 You need an assistant with terminal and file access to automate setup. A
@@ -73,7 +73,7 @@ push code, or save chat transcripts automatically. Use the individual lesson
 prompts as we progress, with the shared coaching rules in learning/COACH.md.
 ```
 
-## Already opened the learner repository in Codex?
+## Already opened the learner repository in your coding environment?
 
 You can use the shorter message:
 
@@ -83,9 +83,11 @@ learner workspace, run the offline startup checks, then start Challenge 001
 with one design question. Wait for my answer before giving hints or code.
 ```
 
-`AGENTS.md` points the assistant to this workflow. You do not need to change
-personal or global Codex configuration. This is project instruction text, not
-a replacement for the assistant's own system instructions or permissions.
+The prompt explicitly tells the assistant which project files to read. It does
+not depend on automatic `AGENTS.md` discovery, a particular editor, a plugin,
+or provider-specific settings. You do not need to change your global assistant
+configuration. This is project instruction text, not a replacement for the
+assistant's own system instructions or permissions.
 
 ## What should happen next?
 

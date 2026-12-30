@@ -1,8 +1,8 @@
 # Learn Agentic Code Bench
 
 New here? [Start from here](../START_FROM_HERE.md): paste the startup prompt
-into Codex and let it prepare the environment before asking the first design
-question. If the learner checkout is already open, simply say **Start from here**.
+into your coding assistant and let it prepare the environment before asking
+the first design question. If the learner checkout is already open, simply say **Start from here**.
 You do not need to complete terminal setup before giving the assistant that prompt.
 
 The commands below are the manual alternative. The

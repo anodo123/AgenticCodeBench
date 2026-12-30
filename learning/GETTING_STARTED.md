@@ -1,6 +1,6 @@
 # From a fresh clone to your first agent
 
-**Want Codex to do setup for you?** Use [Start from here](../START_FROM_HERE.md).
+**Want your coding assistant to do setup for you?** Use [Start from here](../START_FROM_HERE.md).
 Paste that prompt into your assistant before running any commands below. It
 instructs the assistant to inspect the workspace, prepare the environment, run
 offline checks, and begin Challenge 001 without immediately giving the solution.

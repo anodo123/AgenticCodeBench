@@ -7,8 +7,9 @@ are supplied. This is an early-access learning project, not a certification.
 
 ## Start from here
 
-**Let Codex set up the project for you.** Open Codex (or another coding
-assistant with terminal access) in the folder where you want to learn, and paste:
+**Let your coding assistant set up the project for you.** Open your preferred
+coding environment with an AI assistant, file access and terminal access in the
+folder where you want to learn, and paste:
 
 ```text
 Help me start Agentic Code Bench. Fetch and follow the setup and coaching prompt:
@@ -24,7 +25,7 @@ run billable tests or ask me to paste credentials into chat.
 cannot open links; copy its full prompt into the chat instead. You do not need
 to run the project's terminal setup commands before using it.
 
-**Already opened this repository in Codex?** Simply say:
+**Already opened this repository in your coding environment?** Paste:
 
 ```text
 Start from here. Read START_FROM_HERE.md, set up this learner workspace,
@@ -33,9 +34,9 @@ then start Challenge 001 with one design question and wait for my answer.
 
 The assistant should check the environment, do routine setup, and only ask you
 for steps it cannot perform with its current access. It must preserve existing
-work. Project instructions in `AGENTS.md` route it into the coaching workflow;
-there is no need to edit your personal Codex configuration. A chat-only assistant
-can guide setup but cannot execute commands on your machine.
+work. The prompt explicitly names the project instructions and coaching files;
+it does not depend on any particular editor or automatic instruction loading.
+A chat-only assistant can guide setup but cannot execute commands on your machine.
 
 No exercise API key is needed to begin. Live execution comes later, with your
 explicit approval and private local configuration.

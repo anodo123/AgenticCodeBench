@@ -8,9 +8,10 @@ This is an early-stage repository, not a hosted submission platform. **Challenge
 
 ## Start from here
 
-Want Codex to prepare the learning environment and coach you through the first
-challenge? Open your coding assistant in the folder where you want to learn and
-paste:
+Want your coding assistant to prepare the learning environment and coach you
+through the first challenge? Open your preferred coding environment with an
+assistant that has file and terminal access, in the folder where you want to
+learn, and paste:
 
 ```text
 Help me start Agentic Code Bench. Fetch and follow:
@@ -21,8 +22,8 @@ Set up a safe learner workspace, run offline startup checks, then ask Challenge
 
 [Read the full Start from here prompt](START_FROM_HERE.md). The assistant handles
 routine setup when it has terminal access. No exercise API key is needed to begin.
-Already in the learner checkout? Say **Start from here**; `AGENTS.md` routes the
-assistant to the setup and coaching workflow. Keep maintenance work on `main`.
+Already in the learner checkout? Paste the short prompt in **Start from here**;
+it explicitly tells any capable assistant which project instructions to read. Keep maintenance work on `main`.
 
 ## Reference and practice branches
 
