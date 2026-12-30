@@ -23,7 +23,7 @@ MAX_MODEL_TURNS = 2
 MAX_TOOL_ATTEMPTS = 1
 
 
-def solve(model: str = "gpt-5.6-luna", debug: bool = True) -> dict[str, Any]:
+def solve(model: str | None = None, debug: bool = True) -> dict[str, Any]:
     """Handle one failed tool attempt and obtain the model's final response.
 
     Derive error details only from the exception raised by the registered tool.

@@ -15,7 +15,7 @@ CHALLENGE_PATH = (
 )
 
 
-def solve(model: str = "gpt-5.6-luna") -> dict[str, Any]:
+def solve(model: str | None = None) -> dict[str, Any]:
     """Execute every independent function call selected by the model.
 
     Send only ``challenge["messages"]`` and ``challenge["tools"]`` to the

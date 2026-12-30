@@ -22,7 +22,7 @@ CHALLENGE_PATH = (
 )
 
 
-def solve(model: str = "gpt-5.6-luna") -> dict[str, Any]:
+def solve(model: str | None = None) -> dict[str, Any]:
     """Select and execute one tool, then report the actual execution.
 
     Load challenges/002_tool_selection.json and send only its messages and

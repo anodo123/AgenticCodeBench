@@ -19,7 +19,7 @@ def format_output(value: Any) -> Any:
     return value
 
 
-def solve(model: str = "gpt-5.6-luna") -> int | float:
+def solve(model: str | None = None) -> int | float:
     challenge = load_challenge(CHALLENGE_PATH)
 
     response = call_openai_model(

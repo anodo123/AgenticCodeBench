@@ -1,0 +1,37 @@
+name: Offline checks
+
+on:
+  push:
+    branches: [main, learner]
+  pull_request:
+    branches: [main, learner]
+
+permissions:
+  contents: read
+
+jobs:
+  local-verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked --extra dev
+      - name: Setup and lesson navigation (no API requests)
+        run: |
+          uv run acb doctor
+          uv run acb list
+          uv run acb start 001
+      - name: Tooling tests and discovery
+        run: |
+          uv run pytest tests/learning tests/unit -q
+          uv run pytest --collect-only -q
+      - name: New tooling lint and types
+        run: |
+          uv run ruff check src/agentic_code_bench/config.py src/agentic_code_bench/learn.py src/agentic_code_bench/core/model.py scripts/learner_release.py tests/unit tests/learning
+          uv run mypy --strict src/agentic_code_bench/config.py src/agentic_code_bench/learn.py src/agentic_code_bench/core/model.py scripts/learner_release.py
+      - name: Reference offline challenge regression
+        if: github.ref_name == 'main' || github.base_ref == 'main'
+        run: uv run pytest tests/challenges --ignore-glob='tests/challenges/test_challenge_00[1-7]_*.py' -k 'not live_agent' -q

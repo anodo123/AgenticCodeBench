@@ -66,7 +66,7 @@ def _approval_decision(reply: str) -> bool:
 
 
 def solve(
-    model: str = "gpt-5.6-luna",
+    model: str | None = None,
     debug: bool = True,
     read_user: Callable[[str], str] | None = None,
 ) -> dict[str, Any]:

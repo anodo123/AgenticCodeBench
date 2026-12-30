@@ -44,7 +44,7 @@ MAX_BLOCKED_ACTIONS = 1
 
 
 def solve(
-    model: str = "gpt-5.6-luna",
+    model: str | None = None,
     debug: bool = True,
 ) -> dict[str, Any]:
     """Return the policy-gated invoice review described above."""

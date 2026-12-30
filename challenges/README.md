@@ -222,4 +222,5 @@ uv run pytest tests/challenges/test_challenge_015_cost_aware_diagnostic_planning
 
 The two parametrized live cases call the actual model (normal and lost-response
 recovery); they consume billable tokens. The domain environment remains local.
-See the root README for this checkout's separate `.venv015` environment.
+Use `uv run acb check 015` for local checks and `uv run acb check 015 --live`
+for explicit real-agent evaluation. Follow `learning/GETTING_STARTED.md` for setup.

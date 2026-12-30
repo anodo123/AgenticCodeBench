@@ -1,0 +1,41 @@
+name: Learner setup or challenge problem
+description: Report confusing instructions, setup failures or evaluator behavior.
+title: "[Learner] Challenge NNN: "
+body:
+  - type: markdown
+    attributes:
+      value: "Do not paste API keys, .env contents, authorization headers or private data. Share only redacted output."
+  - type: input
+    id: challenge
+    attributes:
+      label: Challenge and branch
+      placeholder: "001, my-learning based on learner"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: "Operating system, Python version, uv version and source commit. No credentials."
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Exact command and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: "Include redacted output. Say whether this was local or live; a model ID is useful, a key is never needed."
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before submitting
+      options:
+        - label: "I removed keys, .env contents and private information."
+          required: true

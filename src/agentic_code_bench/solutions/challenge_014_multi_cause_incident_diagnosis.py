@@ -59,7 +59,7 @@ def _authorization_decision(reply: str) -> str:
 
 
 def solve(
-    model: str = "gpt-5.6-luna",
+    model: str | None = None,
     debug: bool = True,
     read_user: Callable[[str], str] = input,
 ) -> dict[str, Any]:

@@ -13,6 +13,11 @@ This is an early-stage repository, not a hosted submission platform. **Challenge
 | `main` | Complete reference implementations, challenge definitions, tools and evaluators |
 | `learner` | Unfinished solution modules, working simulated tools, and guided practice |
 
+For a complete fresh-clone setup, follow [Getting Started](learning/GETTING_STARTED.md).
+Once installed, `uv run acb doctor` checks local setup and `uv run acb start 001`
+opens the first lesson without calling a model. Set `OPENAI_MODEL` in your own
+local configuration before opting in to billable tests with `acb check NNN --live`.
+
 For a fresh start, switch to `learner`, create your own learning branch, and read
 [the learning guide](learning/README.md). The portable [coach prompt](learning/COACH.md)
 and 15 individual lesson prompts help a coding assistant ask substantive design
@@ -598,7 +603,7 @@ OPENAI_API_KEY=your-key-here
 
 You can also set `OPENAI_API_KEY` in the environment. Never commit real credentials; `.env` is ignored.
 
-The model layer uses the OpenAI Responses API. Its current default model string is `gpt-5.6-luna`; account access is required. `solve(model="...")` accepts an override, but the existing test uses the default. No model-selection CLI or environment setting is implemented.
+The model layer uses the OpenAI Responses API. Choose your model with `OPENAI_MODEL` in the local `.env` or shell; an explicit `solve(model="...")` takes precedence. The historical `gpt-5.6-luna` fallback remains for reference compatibility, but the learner CLI requires explicit configuration before billable tests. Choose a model your own API account can access; no model-access or live-behavior guarantee is implied.
 
 ## Run and evaluate
 
@@ -737,12 +742,16 @@ one exercises a committed operation whose response is lost. They are billable.
 Run with `-s` to inspect full traces. Local tests exercise budget exhaustion,
 instance isolation, duplicate requests, timeout reservations and reconciliation.
 
-This checkout's copied `.venv` points to an unavailable Python installation.
-A separate `.venv015` was created with Python 3.12 and the locked dev dependencies:
+Use the repository-managed environment on your own machine:
 
-```powershell
-.venv015/Scripts/python.exe -m pytest tests/challenges/test_challenge_015_cost_aware_diagnostic_planning.py -k "not live_agent" -v
-.venv015/Scripts/python.exe -m pytest tests/challenges/test_challenge_015_cost_aware_diagnostic_planning.py -k live_agent -v -s
+```sh
+uv sync --locked --extra dev
+uv run acb check 015
+uv run acb check 015 --live
 ```
 
-In a working uv environment, use `uv run pytest` with the same arguments.
+The last command explicitly permits real-model API charges. The local command
+runs domain tests only; it does not prove a live agent's behavior.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for offline verification and release steps,
+and [SECURITY.md](SECURITY.md) before sharing logs or reports.

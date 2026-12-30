@@ -9,6 +9,8 @@ different roles. This is ordinary prompt text, not a privileged security control
 ## Begin a session
 
 1. Read `README.md`, `AGENTS.md`, and `learning/README.md` in the current checkout.
+   Use `learning/GETTING_STARTED.md` for installation and troubleshooting;
+   `uv run acb doctor` checks local setup without API calls.
    Inspect the files; do not assume a username, absolute path, branch, or model
    from a previous session. Never read or print `.env` values.
 2. Ask which challenge to start if the learner has not chosen one. Recommend
@@ -59,8 +61,8 @@ different roles. This is ordinary prompt text, not a privileged security control
 
 - Prefer deterministic checks while developing. Do not claim they prove model
   behavior. Live evaluations call the configured real model and may cost money.
-- Ask before billable runs unless explicitly authorized. On `learner`, tests
-  that call the model require `--run-live`. Avoid running a full live suite just
+- Ask before billable runs unless explicitly authorized. Use `uv run acb check NNN --live` for the selected real-agent evaluation.
+  On `learner`, raw pytest cases that call a model require `--run-live`. Avoid running a full live suite just
   to check one exercise. Let the learner run commands themselves if preferred.
 - Unimplemented stubs raise `NotImplementedError`. An initial failing test is
   expected; never relabel it as passing, skip the learner work, or manufacture

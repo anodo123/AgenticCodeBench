@@ -15,7 +15,7 @@ CHALLENGE_PATH = (
 )
 
 
-def solve(model: str = "gpt-5.6-luna") -> dict[str, Any]:
+def solve(model: str | None = None) -> dict[str, Any]:
     """Execute two dependent calls across two model responses.
 
     The first tool result must be returned to the model as a

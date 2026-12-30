@@ -35,7 +35,7 @@ MAX_TOOL_CALLS = 3
 
 
 def solve(
-    model: str = "gpt-5.6-luna",
+    model: str | None = None,
     debug: bool = True,
     read_user: Callable[[str], str] | None = None,
 ) -> dict[str, Any]:

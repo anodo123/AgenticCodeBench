@@ -20,7 +20,7 @@ CHALLENGE_PATH = (
 MAX_MODEL_TURNS = 4
 
 
-def solve(model: str = "gpt-5.6-luna", debug: bool = True) -> dict[str, Any]:
+def solve(model: str | None = None, debug: bool = True) -> dict[str, Any]:
     """Run a bounded model-tool loop and return actual execution evidence.
 
     Start with the challenge messages. On each turn, make one model request and

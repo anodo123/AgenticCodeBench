@@ -1,66 +1,88 @@
-# Agentic Code Bench — learner edition
+# Agentic Code Bench: learner edition
 
-Build agents one capability at a time, from the first tool call to safe,
-evidence-based workflows. **All 15 solution modules in this edition are
-unfinished.** The challenge definitions, tools and evaluators are supplied.
+Learn agent engineering through 15 progressively harder Python challenges.
+Start with one tool call, then build toward safe, evidence-based workflows.
+**All solution modules in this edition are unfinished.** Tools and evaluators
+are supplied. This is an early-access learning project, not a certification.
 
-The reference implementations live on `main`. This branch is a practice starter;
-the public history and fixtures are not intended to hide answers securely.
+## Start in a few commands
 
-## Start here
+Install [Git](https://git-scm.com/downloads) and
+[uv](https://docs.astral.sh/uv/getting-started/installation/), then:
 
-```powershell
+```sh
+git clone --branch learner https://github.com/anodo123/AgenticCodeBench.git
+cd AgenticCodeBench
 git switch -c my-learning
-uv sync --extra dev
+uv sync --locked --extra dev --python 3.12
+uv run acb doctor
+uv run acb start 001
 ```
 
-Use Python 3.12+. Create `.env` from `.env.example` locally and configure your
-own credentials when ready for real-model testing. `.env`, virtual environments,
-logs and private progress reports are ignored and must not be committed.
+Already in this checkout? Start with `git switch -c my-learning`, then sync.
+No API key is needed to explore lessons or run setup checks. Keep your answers
+on your own branch; future generated learner releases will not overwrite it.
 
-Read [the learning guide](learning/README.md). Then tell your coding assistant:
+Follow [the complete beginner walkthrough](learning/GETTING_STARTED.md) for
+configuration, your first implementation, testing and troubleshooting.
 
-> Read learning/COACH.md and learning/challenges/001_single_tool.md. Start with
-> the scenario and opening design question. Let me reason before giving hints.
+## Your learning loop
 
-The prompts work in any environment that can read files or accept pasted text.
-Your assistant should discuss meaningful engineering decisions, then implement
-only when asked. You may also write all the code yourself.
+1. Read the scenario and explain your design.
+2. Discuss one consequential question at a time with your assistant, or work alone.
+3. Implement the agreed design in the selected solution module.
+4. Run its evaluator and inspect real execution evidence.
+5. Record what you learned and try a changed-assumption question.
 
-## What is supplied
+`uv run acb start 001` prints the coaching prompt to paste into any coding
+assistant. The shared prompt asks for attempts before hints and avoids revealing
+implementation answers. You can also write the code yourself without an assistant.
 
-- `challenges/`: questions, schemas and evaluator-only fixtures.
+| Command | Purpose |
+| --- | --- |
+| `uv run acb list` | See all lessons and test modes |
+| `uv run acb doctor` | Check local setup without model calls |
+| `uv run acb start 001` | Open the first lesson and design question |
+| `uv run acb check 008` | Run a selected local evaluator |
+| `uv run acb check 001 --live` | Explicitly run billable real-model tests |
+| `uv run acb report 001` | Create private notes without overwriting existing work |
+
+## What is provided
+
+- `challenges/`: public tasks, tool schemas and evaluator-only fixtures.
 - `src/agentic_code_bench/core/`: working tools and local service simulations.
-- `src/agentic_code_bench/solutions/`: importable solution stubs with preserved
-  interfaces, public questions, learning goals and output contracts.
-- `tests/challenges/`: unchanged behavior evaluators.
-- `learning/`: shared coach prompt, one lesson per challenge, and report template.
+- `src/agentic_code_bench/solutions/`: importable stubs preserving public interfaces.
+- `tests/challenges/`: behavior evaluators; don't weaken them to pass an exercise.
+- `learning/`: [curriculum](learning/README.md), coaching prompts and report template.
 
-Stubs raise `NotImplementedError` before calling a model. Do not change tests to
-make unfinished work pass. Never derive runtime results from `expected`.
+An initial `NotImplementedError` is expected. It does not mean setup failed.
+Never derive runtime results from the JSON `expected` answer key.
 
-## Verify one lesson
+For live tests, configure your own `OPENAI_API_KEY` and `OPENAI_MODEL` locally.
+The client uses Responses function calling. Choose a model your API account can
+access; access and behavior are not guaranteed by this project. `--live` permits
+API charges. Credentials are not needed for navigation or local tooling checks.
 
-```powershell
+```sh
+uv run pytest tests/learning tests/unit -q
 uv run pytest --collect-only -q
-uv run pytest tests/challenges/test_challenge_001_single_tool.py -v -s --run-live
 ```
 
-The second command calls the real model and may cost money. Known live cases
-are skipped without `--run-live`; collection alone makes no API calls.
-For mixed advanced challenges, use `-k "not live_agent"` for local checks and
-`-k live_agent --run-live -s` for the selected live cases. Offline model scripts
-are useful contract checks, but do not demonstrate live agent behavior.
+Both commands above run without model calls. Unfinished exercise tests are
+expected to fail until you solve them. Local scripted model tests do not prove
+live behavior. The [walkthrough](learning/GETTING_STARTED.md) explains the modes.
 
-Use [the report template](learning/PROGRESS_TEMPLATE.md) to document your design,
-feedback, test evidence and what you can explain. Next lessons and exact test
-modes are listed in [the curriculum](learning/README.md).
+Reference solutions remain public on `main` and in Git history; this is guided
+practice, not a hidden-answer exam. Do not merge the stubs into `main`.
 
-## Maintainers
+## Feedback and contribution
 
-This edition is generated from a committed `main` revision; provenance is in
-`.learner-release.json`. Work on a personal branch. Do not merge the stubs back
-into `main` or refresh this branch over someone's work. See the learning guide
-for the repeatable release command. Nothing is pushed automatically.
+Use the learner-problem issue template for unclear setup or evaluator behavior.
+Share the challenge, exact command and redacted output, never `.env` or keys.
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
+This branch is generated from a committed reference revision recorded in
+`.learner-release.json`. Maintainers refresh the starter, not your personal
+branch. Credentials, environments, logs and `.learning` notes are excluded.
 
 MIT licensed; see [LICENSE](LICENSE).

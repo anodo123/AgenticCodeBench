@@ -1,17 +1,22 @@
 # Learn Agentic Code Bench
 
-Start from the `learner` branch, then create your own branch so your answers
-survive future learner releases:
+New here? Follow [the complete fresh-clone walkthrough](GETTING_STARTED.md).
+It covers installation, model configuration, the first implementation, testing,
+private reports, and troubleshooting. You can explore before adding credentials.
 
-```powershell
-git switch learner
+```sh
+git clone --branch learner https://github.com/anodo123/AgenticCodeBench.git
+cd AgenticCodeBench
 git switch -c my-learning
-uv sync --extra dev
+uv sync --locked --extra dev --python 3.12
+uv run acb doctor
+uv run acb list
+uv run acb start 001
 ```
 
-Python 3.12+ and uv are required. Copy `.env.example` to `.env` locally and set
-your own credentials before a live run. Never commit `.env`. The copied
-`.venv015` used on the original development machine is not distributed.
+If already in the learner checkout, create your own branch and start at sync.
+Python 3.12+ and uv are required. Credentials stay in your own ignored `.env`;
+copying an environment from another machine is not supported.
 
 Open `learning/COACH.md` in your coding assistant and choose one lesson below.
 If the environment does not load repository instructions, paste that prompt
@@ -61,25 +66,26 @@ full suite at the beginning. You can check discovery without spending tokens:
 uv run pytest --collect-only -q
 ```
 
-Challenges 001-007 call the real model. Challenges 008-012 use offline scripted
-model responses in their existing evaluators; those do not prove live behavior.
-Challenges 013-015 mix local domain tests and live-agent cases. The learner test
-guard skips billable cases unless `--run-live` is supplied. Run only the selected
-challenge after discussing cost with the learner:
+| Challenges | Evaluator mode | Command |
+| --- | --- | --- |
+| 001-007 | Real model | `uv run acb check NNN --live` |
+| 008-012 | Local scripted model | `uv run acb check NNN` |
+| 013-015 | Local domain checks | `uv run acb check NNN` |
+| 013-015 | Real-agent integration | `uv run acb check NNN --live` |
 
-```powershell
-uv run pytest tests/challenges/test_challenge_001_single_tool.py -v -s --run-live
-uv run pytest tests/challenges/test_challenge_015_cost_aware_diagnostic_planning.py -k live_agent -v -s --run-live
-```
+Set local `OPENAI_API_KEY` and `OPENAI_MODEL` before a live run. The CLI refuses
+to start billable tests implicitly, and displays the selected evaluator output.
+A configured key/model does not prove account access. Explicit
+`solve(model="...")` arguments take precedence over `OPENAI_MODEL`; the legacy
+reference fallback is not assumed to be available to new readers.
 
-The flag is an accidental-spend guard for known tests, not a network sandbox.
-Added tests must be marked `live_agent` if they call a real model. On `main`,
-use reference commands without `--run-live`; that edition has no learner guard.
-The configured model name is inherited from the existing project; live access
-depends on your account. Check availability and choose a supported override when
-needed rather than assuming every reader can access the development model.
+With raw pytest on the learner edition, `--run-live` is the opt-in flag. The
+`acb` command handles that flag for you. It is an accidental-spend guard for
+known tests, not a network sandbox. New billable tests must be marked/named
+`live_agent`. No live model calls are made by the project's CI workflow.
 
-Use [the report template](PROGRESS_TEMPLATE.md) to capture your decisions,
+Run `uv run acb report NNN` to create private notes from
+[the report template](PROGRESS_TEMPLATE.md), then capture your decisions,
 revisions, tests and transfer question. Save private notes under ignored
 `.learning/progress/` only when requested. A passing test is evidence for tested
 behavior, not a certificate or a promise of a job.
@@ -98,3 +104,13 @@ Do not hand-maintain two copies of the curriculum or merge stubs into `main`.
 The script refuses to replace a checked-out learner branch or an unrecognized
 tip commit. Refresh is an explicit maintainer operation; personal learning
 branches are never refreshed automatically. It does not push either branch.
+
+
+## Working together
+
+Report unclear instructions or reproducible failures using the learner-problem
+issue template. Keep exercise solutions on your personal branch; reference
+improvements target `main`. See [the contribution guide](../CONTRIBUTING.md).
+New challenges are developed and reviewed on `main`, then released as learner
+stubs. Learner feedback should improve explanations and evaluation, not remove
+the engineering decisions the exercises are intended to teach.

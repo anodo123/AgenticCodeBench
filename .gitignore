@@ -67,3 +67,7 @@ Desktop.ini
 # Private learner notes and optional validation worktrees
 .learning/
 .learner-worktrees/
+
+# Raw model response dumps are local debugging artifacts
+challenge_*_response.json
+.venv*/

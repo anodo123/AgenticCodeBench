@@ -11,6 +11,7 @@ import ast
 import json
 import subprocess
 import tempfile
+import textwrap
 from pathlib import Path
 from typing import Any, cast
 
@@ -71,7 +72,7 @@ def scaffold(source: str, lesson: dict[str, Any], question: str) -> str:
         raise ValueError("Solution must expose solve()")
     docstring = (
         f"Challenge {lesson['number']}: {lesson['title']} (learner scaffold).\n\n"
-        f"Question:\n{question}\n\nLearning goals:\n"
+        f"Question:\n{textwrap.fill(question, width=78)}\n\nLearning goals:\n"
         + "\n".join(lesson["goals"])
         + f"\n\nOutput contract:\n{lesson['output_contract']}\n\n"
         + f"Design guidance: {lesson['prompt']}\n"

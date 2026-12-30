@@ -31,7 +31,7 @@ MAX_ATTEMPTS_PER_TOOL = 2
 MAX_TOOL_ATTEMPTS = 4
 
 
-def solve(model: str = "gpt-5.6-luna", debug: bool = True) -> dict[str, Any]:
+def solve(model: str | None = None, debug: bool = True) -> dict[str, Any]:
     """Return status, message, steps, result, call_count, model_turn_count.
 
     steps contains one entry per REAL execution attempt, including failures:

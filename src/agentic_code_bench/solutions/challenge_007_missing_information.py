@@ -19,7 +19,7 @@ CHALLENGE_PATH = (
 )
 
 
-def solve(model: str = "gpt-5.6-luna", debug: bool = True) -> dict[str, Any]:
+def solve(model: str | None = None, debug: bool = True) -> dict[str, Any]:
     """Return a model-generated clarification without executing a tool."""
     def log(message: str) -> None:
         if debug:

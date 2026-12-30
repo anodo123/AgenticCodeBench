@@ -61,13 +61,19 @@ Summarize the agreed state transitions, tool arguments and results, evidence pro
 
 ## Verification
 
-Test mode: **live**. Local domain tests are distinct from real-model integration; passing one does not prove the other.
+Test mode: **live**. Install with `uv sync --locked --extra dev`.
+Use the same selected-challenge command in either edition:
 
-```powershell
-uv run pytest tests/challenges/test_challenge_004_dependent_tool_calls.py -v -s --run-live
+```sh
+uv run acb check 004 --live
 ```
 
-The `--run-live` flag is installed by the learner branch test guard. On `main`, follow the reference README commands without that flag. Never run billable tests without the learner authorization.
+`--live` explicitly permits billable API calls and displays evaluator output.
+Set local `OPENAI_API_KEY` and `OPENAI_MODEL` first. Without that flag, mixed
+challenges select local cases only; early live-only challenges refuse to run.
+Offline/scripted tests do not establish real-model behavior. Read
+`learning/GETTING_STARTED.md` for setup and expected initial stub failures.
+Never run billable tests without the learner's authorization.
 
 ## Review and report
 

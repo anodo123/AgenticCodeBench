@@ -24,6 +24,9 @@ dependencies = [
     "python-dotenv>=1.2.3",
 ]
 
+[project.scripts]
+acb = "agentic_code_bench.learn:main"
+
 [project.optional-dependencies]
 dev = [
     "mypy>=1.11",

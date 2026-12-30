@@ -3,6 +3,9 @@
 Read `README.md`, `challenges/README.md`, and `pyproject.toml` before editing.
 The checked-out code is authoritative. Keep independent challenge solutions;
 do not introduce a shared agent runtime without a concrete challenge need.
+See `CONTRIBUTING.md` for verification and release steps and `SECURITY.md` for
+credential handling. `uv run acb doctor` and `uv run acb start NNN` are offline
+navigation commands; `acb check NNN --live` explicitly permits billable tests.
 
 ## Reference and learner editions
 
