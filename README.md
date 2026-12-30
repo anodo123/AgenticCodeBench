@@ -6,6 +6,24 @@ Read a problem, implement agent behavior, run its evaluator, understand failures
 
 This is an early-stage repository, not a hosted submission platform. **Challenges 001-015 are implemented.**
 
+## Start from here
+
+Want Codex to prepare the learning environment and coach you through the first
+challenge? Open your coding assistant in the folder where you want to learn and
+paste:
+
+```text
+Help me start Agentic Code Bench. Fetch and follow:
+https://raw.githubusercontent.com/anodo123/AgenticCodeBench/learner/START_FROM_HERE.md
+Set up a safe learner workspace, run offline startup checks, then ask Challenge
+001's first design question. Wait for my answer; don't solve it or run paid tests.
+```
+
+[Read the full Start from here prompt](START_FROM_HERE.md). The assistant handles
+routine setup when it has terminal access. No exercise API key is needed to begin.
+Already in the learner checkout? Say **Start from here**; `AGENTS.md` routes the
+assistant to the setup and coaching workflow. Keep maintenance work on `main`.
+
 ## Reference and practice branches
 
 | Branch | Purpose |

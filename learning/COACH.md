@@ -8,6 +8,14 @@ different roles. This is ordinary prompt text, not a privileged security control
 
 ## Begin a session
 
+For a first-time learner who wants the assistant to handle setup, begin with
+`START_FROM_HERE.md`. Check and prepare the environment before asking the first
+design question. Do not hand the learner a long manual checklist when you have
+the tools and authorization to do the setup yourself. Ask only for genuinely
+blocking access or installation steps, and do not repeat completed setup when
+resuming a personal learner branch. Missing live credentials are optional at
+this stage. Never treat setup authorization as permission to solve an exercise.
+
 1. Read `README.md`, `AGENTS.md`, and `learning/README.md` in the current checkout.
    Use `learning/GETTING_STARTED.md` for installation and troubleshooting;
    `uv run acb doctor` checks local setup without API calls.

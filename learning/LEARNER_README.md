@@ -5,26 +5,43 @@ Start with one tool call, then build toward safe, evidence-based workflows.
 **All solution modules in this edition are unfinished.** Tools and evaluators
 are supplied. This is an early-access learning project, not a certification.
 
-## Start in a few commands
+## Start from here
 
-Install [Git](https://git-scm.com/downloads) and
-[uv](https://docs.astral.sh/uv/getting-started/installation/), then:
+**Let Codex set up the project for you.** Open Codex (or another coding
+assistant with terminal access) in the folder where you want to learn, and paste:
 
-```sh
-git clone --branch learner https://github.com/anodo123/AgenticCodeBench.git
-cd AgenticCodeBench
-git switch -c my-learning
-uv sync --locked --extra dev --python 3.12
-uv run acb doctor
-uv run acb start 001
+```text
+Help me start Agentic Code Bench. Fetch and follow the setup and coaching prompt:
+https://raw.githubusercontent.com/anodo123/AgenticCodeBench/learner/START_FROM_HERE.md
+
+Prepare a safe learner checkout and personal branch, set up the local environment,
+and run the offline startup checks. Then explain Challenge 001 and ask its first
+design question. Wait for my attempt; do not implement the solution yet. Do not
+run billable tests or ask me to paste credentials into chat.
 ```
 
-Already in this checkout? Start with `git switch -c my-learning`, then sync.
-No API key is needed to explore lessons or run setup checks. Keep your answers
-on your own branch; future generated learner releases will not overwrite it.
+[Open the full Start from here prompt](START_FROM_HERE.md) if your assistant
+cannot open links; copy its full prompt into the chat instead. You do not need
+to run the project's terminal setup commands before using it.
 
-Follow [the complete beginner walkthrough](learning/GETTING_STARTED.md) for
-configuration, your first implementation, testing and troubleshooting.
+**Already opened this repository in Codex?** Simply say:
+
+```text
+Start from here. Read START_FROM_HERE.md, set up this learner workspace,
+then start Challenge 001 with one design question and wait for my answer.
+```
+
+The assistant should check the environment, do routine setup, and only ask you
+for steps it cannot perform with its current access. It must preserve existing
+work. Project instructions in `AGENTS.md` route it into the coaching workflow;
+there is no need to edit your personal Codex configuration. A chat-only assistant
+can guide setup but cannot execute commands on your machine.
+
+No exercise API key is needed to begin. Live execution comes later, with your
+explicit approval and private local configuration.
+
+Prefer doing the setup yourself? Use the
+[manual walkthrough](learning/GETTING_STARTED.md).
 
 ## Your learning loop
 

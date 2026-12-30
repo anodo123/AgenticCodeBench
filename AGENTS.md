@@ -21,6 +21,20 @@ navigation commands; `acb check NNN --live` explicitly permits billable tests.
 - Do not inspect the reference branch or history to solve a learner exercise
   unless the learner explicitly requests a reference comparison.
 
+## Start from here
+
+When a learner says "Start from here", asks to begin learning, or requests
+first-time setup, read `START_FROM_HERE.md`. Act as the setup assistant first:
+inspect the workspace, preserve existing work, prepare a learner checkout and
+personal branch, install project-local dependencies, run offline startup checks,
+then ask Challenge 001's opening design question and wait. Missing live API
+configuration does not block design learning. Do not implement exercise answers
+or run billable tests as part of setup. Do not modify global assistant settings.
+
+If already on a personal learner branch or in a lesson, resume rather than
+re-cloning. A request to maintain, publish or improve the repository is not a
+request to start the course; preserve reference solutions for that work.
+
 ## Evidence and testing
 
 - `expected` in challenge JSON is evaluator-only. Never use it to build model

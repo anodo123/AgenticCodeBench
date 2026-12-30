@@ -94,6 +94,10 @@ def repository(tmp_path: Path) -> Path:
         entry["test"],
         entry["prompt"],
         "learning/LEARNER_README.md",
+        "START_FROM_HERE.md",
+        "AGENTS.md",
+        "learning/COACH.md",
+        "learning/GETTING_STARTED.md",
     ):
         target = root / relative
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -122,6 +126,8 @@ def test_publish_isolated_release_and_refresh_preserve_main(repository: Path) ->
     assert ".env" not in tree
     assert "challenge_003_response.json" not in tree
     assert "tests/conftest.py" in tree
+    assert "START_FROM_HERE.md" in tree
+    assert "AGENTS.md" in tree
     assert "Old solved notes" not in git(repository, "show", "learner:code_helper.md")
     marker = json.loads(git(repository, "show", f"learner:{MARKER}"))
     assert marker["source_commit"] == source
@@ -158,6 +164,14 @@ def test_release_refuses_dirty_source(repository: Path) -> None:
     (repository / "README.md").write_text("Uncommitted work", encoding="utf-8")
     with pytest.raises(ValueError, match="Commit source changes"):
         publish(repository, "main", "learner", False)
+
+
+def test_release_refuses_missing_startup_prompt(repository: Path) -> None:
+    git(repository, "rm", "START_FROM_HERE.md")
+    git(repository, "commit", "-m", "Remove required startup instructions")
+    with pytest.raises(ValueError, match="Missing learner startup instructions"):
+        publish(repository, "main", "learner", False)
+    assert git(repository, "worktree", "list", "--porcelain").count("worktree ") == 1
 
 
 def test_tracked_environment_is_rejected(repository: Path) -> None:

@@ -1,8 +1,13 @@
 # Learn Agentic Code Bench
 
-New here? Follow [the complete fresh-clone walkthrough](GETTING_STARTED.md).
-It covers installation, model configuration, the first implementation, testing,
-private reports, and troubleshooting. You can explore before adding credentials.
+New here? [Start from here](../START_FROM_HERE.md): paste the startup prompt
+into Codex and let it prepare the environment before asking the first design
+question. If the learner checkout is already open, simply say **Start from here**.
+You do not need to complete terminal setup before giving the assistant that prompt.
+
+The commands below are the manual alternative. The
+[fresh-clone walkthrough](GETTING_STARTED.md) covers configuration, testing,
+private reports, and troubleshooting if you prefer to set up the project yourself.
 
 ```sh
 git clone --branch learner https://github.com/anodo123/AgenticCodeBench.git

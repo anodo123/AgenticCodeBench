@@ -1,5 +1,9 @@
 # Agentic Code Bench session entry point
 
+For an assistant-led learner start, read `START_FROM_HERE.md` first. It covers
+workspace setup before the first coaching question, without needing manual
+dependency setup or exercise credentials in advance.
+
 This repository now has two editions:
 
 - `main`: solved reference implementations and authoritative challenge tooling.

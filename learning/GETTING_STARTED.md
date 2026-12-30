@@ -1,5 +1,11 @@
 # From a fresh clone to your first agent
 
+**Want Codex to do setup for you?** Use [Start from here](../START_FROM_HERE.md).
+Paste that prompt into your assistant before running any commands below. It
+instructs the assistant to inspect the workspace, prepare the environment, run
+offline checks, and begin Challenge 001 without immediately giving the solution.
+The rest of this page is the manual alternative and setup reference.
+
 You need basic Python: functions, dictionaries, exceptions and loops. You do not
 need an agent framework or prior experience with tool calling. The first seven
 exercises introduce the building blocks; later exercises add failure and policy.
@@ -176,5 +182,5 @@ Then commit your solution on your own branch and start Challenge 002 when ready.
 | Real-model tests skipped | Known live cases need `--run-live` with raw pytest; `acb check NNN --live` supplies it on the learner edition. |
 | Missing live configuration | Set both local values, then run `acb doctor --live-config`. Do not share the key. |
 | Authentication or model-access error | Check the key, billing and selected model in your provider account. Doctor does not validate them. |
-| A valid-looking answer fails | Inspect tool execution, response chaining, exact types, state and evidence—not just final prose. |
+| A valid-looking answer fails | Inspect tool execution, response chaining, exact types, state and evidenceâ€”not just final prose. |
 | Need help | Use the learner-problem issue template with redacted output and a reproducible command. |

@@ -157,6 +157,14 @@ def prepare(root: Path, source_sha: str) -> int:
         raise ValueError(
             "Target must be an isolated Git worktree, not a normal checkout"
         )
+    for relative in (
+        "START_FROM_HERE.md",
+        "AGENTS.md",
+        "learning/COACH.md",
+        "learning/GETTING_STARTED.md",
+    ):
+        if not (root / relative).is_file():
+            raise ValueError(f"Missing learner startup instructions: {relative}")
     entries = lessons(root)
     # Compile all generated modules before writing any source file.
     generated: dict[Path, str] = {}
@@ -189,7 +197,8 @@ def prepare(root: Path, source_sha: str) -> int:
         encoding="utf-8",
     )
     (root / "code_helper.md").write_text(
-        "# Coaching entry point\n\nRead learning/COACH.md, learning/README.md, "
+        "# Coaching entry point\n\nStart with START_FROM_HERE.md for "
+        "assistant-led setup. Then read learning/COACH.md, learning/README.md, "
         "and the selected learning/challenges/ prompt. Do not retrieve "
         "reference solutions to bypass a learner exercise.\n",
         encoding="utf-8",
