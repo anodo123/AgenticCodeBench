@@ -63,3 +63,7 @@ Desktop.ini
 # Local Challenge 015 verification environment
 .venv015/
 .uv-cache/
+
+# Private learner notes and optional validation worktrees
+.learning/
+.learner-worktrees/

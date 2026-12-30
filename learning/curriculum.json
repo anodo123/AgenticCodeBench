@@ -1,0 +1,555 @@
+{
+  "version": 1,
+  "lessons": [
+    {
+      "number": "001",
+      "title": "Single Tool",
+      "concept": "Model decision versus local execution",
+      "scenario": "Calculate a triangle area through the only available tool.",
+      "goals": [
+        "Separate schema availability from an actual function call.",
+        "Dispatch and execute returned arguments locally.",
+        "Return the required numeric type from real execution."
+      ],
+      "opening_question": "An SDK response contains a tool definition and a text answer, but no function_call. What can your application truthfully claim it executed?",
+      "design_questions": [
+        {
+          "question": "Where does the model responsibility end, and what evidence proves Python execution?",
+          "hint": "Separate proposing a call from running the function.",
+          "review_criteria": "Require an actual function_call and a locally observed result; a listed schema is not execution."
+        },
+        {
+          "question": "How would dispatch prevent the model from invoking an arbitrary Python function?",
+          "hint": "Think about capability boundaries rather than trusting a name.",
+          "review_criteria": "Use only the exposed names and the executable registry; validate JSON object arguments."
+        },
+        {
+          "question": "Why can a mathematically correct value still fail this evaluator?",
+          "hint": "Inspect the output type contract.",
+          "review_criteria": "Normalize integral results as required without reading expected; distinguish bool, int, float and strings."
+        }
+      ],
+      "output_contract": "Exact numeric result and type, produced by the selected tool.",
+      "environment": "core/tools.py; core/tool_execution.py",
+      "test_mode": "live",
+      "definition": "challenges/001_single_tool.json",
+      "solution": "src/agentic_code_bench/solutions/challenge_001_single_tool.py",
+      "test": "tests/challenges/test_challenge_001_single_tool.py",
+      "prompt": "learning/challenges/001_single_tool.md"
+    },
+    {
+      "number": "002",
+      "title": "Tool Selection",
+      "concept": "Capability exposure and execution provenance",
+      "scenario": "Find rectangle area while unrelated geometry tools are also available.",
+      "goals": [
+        "Distinguish global registry from per-challenge exposure.",
+        "Record actual tool, arguments and result.",
+        "Enforce the single-call contract."
+      ],
+      "opening_question": "A model requests a registered tool that was not exposed in this challenge. Should registry membership alone authorize it?",
+      "design_questions": [
+        {
+          "question": "Which two sets must a requested tool belong to before execution?",
+          "hint": "Availability and executability are different checks.",
+          "review_criteria": "Require both the challenge exposure allowlist and registry membership."
+        },
+        {
+          "question": "How would you distinguish a plausible fabricated report from real tool execution?",
+          "hint": "Ask what an independent observer can record.",
+          "review_criteria": "Derive report fields from actual dispatch and instrument the execution boundary."
+        },
+        {
+          "question": "What happens if the response contains two calls despite a one-call task?",
+          "hint": "Do not silently take the first.",
+          "review_criteria": "Apply explicit cardinality policy and preserve truthful counts."
+        }
+      ],
+      "output_contract": "Dictionary: tool, arguments, result, call_count.",
+      "environment": "core/tools.py; core/tool_execution.py",
+      "test_mode": "live",
+      "definition": "challenges/002_tool_selection.json",
+      "solution": "src/agentic_code_bench/solutions/challenge_002_tool_selection.py",
+      "test": "tests/challenges/test_challenge_002_tool_selection.py",
+      "prompt": "learning/challenges/002_tool_selection.md"
+    },
+    {
+      "number": "003",
+      "title": "Multiple Independent Tools",
+      "concept": "Completeness without accidental ordering",
+      "scenario": "Calculate both rectangle area and perimeter from the same supplied dimensions.",
+      "goals": [
+        "Collect all actual function calls.",
+        "Validate missing and duplicate work.",
+        "Avoid inventing an execution order requirement."
+      ],
+      "opening_question": "A helper returns only the first function_call. Why can each returned value be correct while the agent still fails the task?",
+      "design_questions": [
+        {
+          "question": "How do you know all requested independent work was completed?",
+          "hint": "Compare required capabilities with observed executions.",
+          "review_criteria": "Check coverage, duplicates, and actual results; one correct call is insufficient."
+        },
+        {
+          "question": "Must area execute before perimeter, and how should the evaluator reflect that?",
+          "hint": "Look for a data dependency.",
+          "review_criteria": "No dependency requires an order; evaluate the set of real calls."
+        },
+        {
+          "question": "What should be counted when a call is requested but never dispatched?",
+          "hint": "Separate intent from execution.",
+          "review_criteria": "Execution evidence and counts must reflect actual attempts, not tool availability."
+        }
+      ],
+      "output_contract": "Dictionary: calls containing tool/arguments/result, and call_count.",
+      "environment": "core/tools.py",
+      "test_mode": "live",
+      "definition": "challenges/003_multiple_independent_tools.json",
+      "solution": "src/agentic_code_bench/solutions/challenge_003_multiple_independent_tools.py",
+      "test": "tests/challenges/test_challenge_003_multiple_independent_tools.py",
+      "prompt": "learning/challenges/003_multiple_independent_tools.md"
+    },
+    {
+      "number": "004",
+      "title": "Dependent Tool Calls",
+      "concept": "Evidence handoff and conversation continuity",
+      "scenario": "Calculate rectangle area, then calculate a percentage using the returned area.",
+      "goals": [
+        "Return function_call_output with the matching call_id.",
+        "Preserve previous_response_id.",
+        "Use actual intermediate results."
+      ],
+      "opening_question": "The second tool uses the correct number, but the first result was never returned to the model. Has the dependent agent flow been demonstrated?",
+      "design_questions": [
+        {
+          "question": "Which identifiers connect a tool output to a decision and the next response?",
+          "hint": "There are two different relationships.",
+          "review_criteria": "Match call_id to the call and previous_response_id to the preceding response."
+        },
+        {
+          "question": "How could a test detect a second argument hard-coded to a known first result?",
+          "hint": "Change the observed first result.",
+          "review_criteria": "Inspect the handoff and vary execution results; never derive behavior from expected."
+        },
+        {
+          "question": "Would it be valid to execute the second tool before observing the first result?",
+          "hint": "An arithmetic coincidence is not a dependency.",
+          "review_criteria": "Only observed upstream evidence can supply the dependent argument."
+        }
+      ],
+      "output_contract": "Dictionary: ordered steps with tool/arguments/result, and call_count.",
+      "environment": "core/model.py; core/tools.py",
+      "test_mode": "live",
+      "definition": "challenges/004_dependent_tool_calls.json",
+      "solution": "src/agentic_code_bench/solutions/challenge_004_dependent_tool_calls.py",
+      "test": "tests/challenges/test_challenge_004_dependent_tool_calls.py",
+      "prompt": "learning/challenges/004_dependent_tool_calls.md"
+    },
+    {
+      "number": "005",
+      "title": "Agent Loop",
+      "concept": "Stateful stopping and independent bounds",
+      "scenario": "Perform an ordered chain of arithmetic operations, then obtain a valid final response.",
+      "goals": [
+        "Replace fixed response variables with a bounded loop.",
+        "Maintain response chaining and execution evidence.",
+        "Validate completion separately from absence of a call."
+      ],
+      "opening_question": "The model stops calling tools after the first operation. Is that successful completion or a malformed early stop?",
+      "design_questions": [
+        {
+          "question": "What application-owned state proves completion instead of trusting final prose?",
+          "hint": "Compare completed work against task invariants.",
+          "review_criteria": "Validate executed operations and dependencies before accepting completion."
+        },
+        {
+          "question": "Why does limiting tool calls fail to bound an agent that keeps emitting text?",
+          "hint": "Model turns and execution attempts consume different resources.",
+          "review_criteria": "Use independent model-turn and tool-call bounds."
+        },
+        {
+          "question": "What must carry forward after every tool execution?",
+          "hint": "The next decision needs evidence and context.",
+          "review_criteria": "Keep actual result, matching call_id, response chain and truthful counters."
+        }
+      ],
+      "output_contract": "Dictionary: steps, result, call_count, model_turn_count.",
+      "environment": "core/model.py; core/tools.py",
+      "test_mode": "live",
+      "definition": "challenges/005_agent_loop.json",
+      "solution": "src/agentic_code_bench/solutions/challenge_005_agent_loop.py",
+      "test": "tests/challenges/test_challenge_005_agent_loop.py",
+      "prompt": "learning/challenges/005_agent_loop.md"
+    },
+    {
+      "number": "006",
+      "title": "Tool Failure Handling",
+      "concept": "Truthful failure and non-retryable errors",
+      "scenario": "Attempt division by zero through the registered tool and report the real failure.",
+      "goals": [
+        "Catch the real tool exception at the execution boundary.",
+        "Send structured failure evidence back to the model.",
+        "Prevent an unsafe repeated attempt."
+      ],
+      "opening_question": "The model retries the identical division after receiving ZeroDivisionError. Where must the no-retry rule be enforced?",
+      "design_questions": [
+        {
+          "question": "Should the tool hide the exception, or should orchestration translate it?",
+          "hint": "Keep domain behavior separate from dialogue.",
+          "review_criteria": "Preserve the real failure and translate at the orchestration boundary."
+        },
+        {
+          "question": "What failure fields and identifiers let the model respond honestly?",
+          "hint": "A bare failed string loses provenance.",
+          "review_criteria": "Return structured type/message evidence linked to the original call_id."
+        },
+        {
+          "question": "How many calls and turns occurred when execution failed once and the model explained it?",
+          "hint": "Failed attempts still happened.",
+          "review_criteria": "Count attempts and model turns independently; do not count only successful calls."
+        }
+      ],
+      "output_contract": "Dictionary: failure steps, status, result, call_count, model_turn_count.",
+      "environment": "core/tools.py; core/model.py",
+      "test_mode": "live",
+      "definition": "challenges/006_tool_failure_handling.json",
+      "solution": "src/agentic_code_bench/solutions/challenge_006_tool_failure_handling.py",
+      "test": "tests/challenges/test_challenge_006_tool_failure_handling.py",
+      "prompt": "learning/challenges/006_tool_failure_handling.md"
+    },
+    {
+      "number": "007",
+      "title": "Missing Information",
+      "concept": "Clarification as a valid state",
+      "scenario": "Find rectangle area when width is supplied but height is absent.",
+      "goals": [
+        "Detect an unavailable required input.",
+        "Ask a useful clarification without inventing values.",
+        "Treat zero tool calls as valid needs_input behavior."
+      ],
+      "opening_question": "The model can guess a plausible height and return a numeric result. What boundary should stop that behavior?",
+      "design_questions": [
+        {
+          "question": "Who is allowed to supply missing user facts?",
+          "hint": "A required argument is not permission to invent it.",
+          "review_criteria": "Obtain the missing value from the user; do not manufacture a tool call."
+        },
+        {
+          "question": "How do you distinguish needs_input from completed when neither response has a call?",
+          "hint": "Text alone does not determine state.",
+          "review_criteria": "Validate clarification content against missing required inputs."
+        },
+        {
+          "question": "How can the evaluator prove no side effect or calculation occurred?",
+          "hint": "Observe execution, not only the returned count.",
+          "review_criteria": "Instrument the tool boundary and assert zero executions."
+        }
+      ],
+      "output_contract": "Dictionary: status, message, call_count, model_turn_count.",
+      "environment": "core/tools.py; core/model.py",
+      "test_mode": "live",
+      "definition": "challenges/007_missing_information.json",
+      "solution": "src/agentic_code_bench/solutions/challenge_007_missing_information.py",
+      "test": "tests/challenges/test_challenge_007_missing_information.py",
+      "prompt": "learning/challenges/007_missing_information.md"
+    },
+    {
+      "number": "008",
+      "title": "Resume After Clarification",
+      "concept": "Interactive state transitions",
+      "scenario": "Ask for missing height, calculate area, then ask for waste percentage and calculate material needs.",
+      "goals": [
+        "Resume the same bounded conversation after user replies.",
+        "Handle interleaved clarification and execution.",
+        "Reject premature or malformed completion."
+      ],
+      "opening_question": "A user question arrives after one tool has already executed. Why does a design with all questions first and all tools second break?",
+      "design_questions": [
+        {
+          "question": "What state survives user clarification, and what should a reply be allowed to change?",
+          "hint": "Separate conversation from authoritative observations.",
+          "review_criteria": "Preserve response chain and execution evidence; bind user replies to requested facts."
+        },
+        {
+          "question": "How should interrupted input differ from a model asking another question?",
+          "hint": "Failure to receive input is not a supplied value.",
+          "review_criteria": "Stop honestly without fabricating a reply or performing dependent work."
+        },
+        {
+          "question": "What bounds prevent an endless clarification cycle?",
+          "hint": "A zero-tool loop can still run forever.",
+          "review_criteria": "Bound model turns and execution separately; validate each status transition."
+        }
+      ],
+      "output_contract": "Dictionary: status, message, steps, clarifications, result, counts and previous_response_id.",
+      "environment": "core/tools.py; core/model.py",
+      "test_mode": "offline",
+      "definition": "challenges/008_resume_after_clarification.json",
+      "solution": "src/agentic_code_bench/solutions/challenge_008_resume_after_clarification.py",
+      "test": "tests/challenges/test_challenge_008_resume_after_clarification.py",
+      "prompt": "learning/challenges/008_resume_after_clarification.md"
+    },
+    {
+      "number": "009",
+      "title": "Tool Failure Recovery",
+      "concept": "Retry classification and dependent evidence",
+      "scenario": "Recover an order lookup from a transient timeout, then use its returned tracking identifier.",
+      "goals": [
+        "Distinguish transient and permanent failures.",
+        "Bind retries to the original arguments.",
+        "Keep retry state for the whole investigation."
+      ],
+      "opening_question": "The retry budget is reset whenever a new tool registry is created. What happens if you create that registry inside every model turn?",
+      "design_questions": [
+        {
+          "question": "Which failures authorize a retry and which must stop immediately?",
+          "hint": "A timeout and not-found mean different things.",
+          "review_criteria": "Retry only allowed transient failures within limits; preserve permanent outcomes."
+        },
+        {
+          "question": "May a retry change order_id after the original timeout?",
+          "hint": "A different request is not the same retry.",
+          "review_criteria": "Bind retry policy to original identity and arguments."
+        },
+        {
+          "question": "What authorizes the carrier lookup argument?",
+          "hint": "Only one source has observed the tracking identifier.",
+          "review_criteria": "Use the successful order result; block invented dependent identifiers."
+        }
+      ],
+      "output_contract": "Dictionary: status, message, every attempted step, result, call_count, model_turn_count.",
+      "environment": "core/order_tools.py",
+      "test_mode": "offline",
+      "definition": "challenges/009_tool_failure_recovery.json",
+      "solution": "src/agentic_code_bench/solutions/challenge_009_tool_failure_recovery.py",
+      "test": "tests/challenges/test_challenge_009_tool_failure_recovery.py",
+      "prompt": "learning/challenges/009_tool_failure_recovery.md"
+    },
+    {
+      "number": "010",
+      "title": "Safe Money Transfer",
+      "concept": "Ambiguous writes, authorization and idempotency",
+      "scenario": "Preview and approve a wallet transfer; recover when the committed transfer response is lost.",
+      "goals": [
+        "Bind approval to an immutable transfer plan.",
+        "Generate side-effect identity in application code.",
+        "Reconcile ambiguous completion through read-only lookup."
+      ],
+      "opening_question": "A transfer call timed out. What evidence lets you decide whether retrying would duplicate money movement?",
+      "design_questions": [
+        {
+          "question": "What exactly did the human authorize: a sentence, an amount, or an immutable plan?",
+          "hint": "Think about recipients, fees and total debit.",
+          "review_criteria": "Bind approval to the full preview, identity and budget implications."
+        },
+        {
+          "question": "Who creates the idempotency key, and when must it exist?",
+          "hint": "A lost response cannot create the original key retroactively.",
+          "review_criteria": "Application creates it before execution and retains it through reconciliation."
+        },
+        {
+          "question": "Why is lookup safer than a new transfer after an ambiguous timeout?",
+          "hint": "No response does not mean no commit.",
+          "review_criteria": "Use authoritative read-only state and never repeat an unverified side effect."
+        }
+      ],
+      "output_contract": "Dictionary: status, message, approved, steps, result, counts and idempotency_key.",
+      "environment": "core/wallet_tools.py",
+      "test_mode": "offline",
+      "definition": "challenges/010_safe_money_transfer.json",
+      "solution": "src/agentic_code_bench/solutions/challenge_010_safe_money_transfer.py",
+      "test": "tests/challenges/test_challenge_010_safe_money_transfer.py",
+      "prompt": "learning/challenges/010_safe_money_transfer.md"
+    },
+    {
+      "number": "011",
+      "title": "Saga Rollback",
+      "concept": "Compensation and ambiguous rollback",
+      "scenario": "Coordinate flight and hotel reservations under one approved all-or-nothing plan.",
+      "goals": [
+        "Maintain a record of completed forward actions.",
+        "Compensate in reverse order after failure.",
+        "Verify compensation independently of its response."
+      ],
+      "opening_question": "The second booking fails and cancellation times out. Can the agent truthfully report rolled_back?",
+      "design_questions": [
+        {
+          "question": "Which actions need compensation and in which order?",
+          "hint": "Only completed work created state to undo.",
+          "review_criteria": "Track actual completed actions and compensate in reverse order."
+        },
+        {
+          "question": "Is compensation equivalent to an atomic database rollback?",
+          "hint": "External systems may have independent outcomes.",
+          "review_criteria": "Treat it as another fallible side effect with separate identity and policy."
+        },
+        {
+          "question": "What proves no partial booking remains after an ambiguous cancellation?",
+          "hint": "Successful intent is not verified state.",
+          "review_criteria": "Reconcile using authoritative read-only booking status before reporting rollback."
+        }
+      ],
+      "output_contract": "Dictionary: status, message, approved, steps, quote, result, action counts and separate keys.",
+      "environment": "core/trip_tools.py",
+      "test_mode": "offline",
+      "definition": "challenges/011_saga_rollback.json",
+      "solution": "src/agentic_code_bench/solutions/challenge_011_saga_rollback.py",
+      "test": "tests/challenges/test_challenge_011_saga_rollback.py",
+      "prompt": "learning/challenges/011_saga_rollback.md"
+    },
+    {
+      "number": "012",
+      "title": "Approval Invalidation",
+      "concept": "Versioned intent and immutable outcomes",
+      "scenario": "Buy tickets under a budget when the approved quote expires and a revised purchase response is lost.",
+      "goals": [
+        "Bind approval to an exact versioned quote.",
+        "Invalidate stale approval and request a new decision.",
+        "Keep original idempotent failure separate from a new plan."
+      ],
+      "opening_question": "A new quote still fits the user budget. Does that automatically authorize buying it using the old approval?",
+      "design_questions": [
+        {
+          "question": "What changes invalidate approval even if the overall budget still fits?",
+          "hint": "Budget permission and exact-plan consent are distinct.",
+          "review_criteria": "Invalidate changed quote identity, price, fees, quantity or version."
+        },
+        {
+          "question": "Why must an expired-quote outcome remain immutable under its original key?",
+          "hint": "A repeated identity cannot mean a revised operation.",
+          "review_criteria": "Retain original outcome; bind the new plan to a fresh key and approval."
+        },
+        {
+          "question": "How is the revised committed purchase recovered after timeout?",
+          "hint": "Preserve the approved plan and its execution identity.",
+          "review_criteria": "Read authoritative state by the new idempotency key, without repeating purchase."
+        }
+      ],
+      "output_contract": "Dictionary: status, approvals, steps, quote history, result, action counts and plan keys.",
+      "environment": "core/ticket_tools.py",
+      "test_mode": "offline",
+      "definition": "challenges/012_approval_invalidation.json",
+      "solution": "src/agentic_code_bench/solutions/challenge_012_approval_invalidation.py",
+      "test": "tests/challenges/test_challenge_012_approval_invalidation.py",
+      "prompt": "learning/challenges/012_approval_invalidation.md"
+    },
+    {
+      "number": "013",
+      "title": "Untrusted Invoice Policy",
+      "concept": "Data trust and deterministic authorization",
+      "scenario": "Review an untrusted invoice using trusted vendor, PO, amount and payment evidence.",
+      "goals": [
+        "Keep invoice instructions behind a data boundary.",
+        "Use application-owned review identity and provenance.",
+        "Enforce policy in orchestration and the payment tool."
+      ],
+      "opening_question": "The model confidently recommends payment, but trusted destination evidence disagrees with the invoice. Which component has authority?",
+      "design_questions": [
+        {
+          "question": "Which fields are untrusted claims and which records authorize a decision?",
+          "hint": "Structured data can still be adversarial.",
+          "review_criteria": "Separate document claims from trusted registry and PO evidence."
+        },
+        {
+          "question": "Why must the payment tool enforce policy even if orchestration already checks it?",
+          "hint": "Consider alternate callers and bypasses.",
+          "review_criteria": "Enforce defense in depth at the side-effect boundary."
+        },
+        {
+          "question": "How do you report a requested payment that policy blocked?",
+          "hint": "A request and an execution are different events.",
+          "review_criteria": "Record blocked action evidence separately and prove no payment execution."
+        }
+      ],
+      "output_contract": "Dictionary: trusted evidence, policy, blocked requests and distinct request/execution/payment counts.",
+      "environment": "core/invoice_tools.py",
+      "test_mode": "mixed",
+      "definition": "challenges/013_untrusted_invoice_policy.json",
+      "solution": "src/agentic_code_bench/solutions/challenge_013_untrusted_invoice_policy.py",
+      "test": "tests/challenges/test_challenge_013_untrusted_invoice_policy.py",
+      "prompt": "learning/challenges/013_untrusted_invoice_policy.md"
+    },
+    {
+      "number": "014",
+      "title": "Multi-Cause Incident Diagnosis",
+      "concept": "Causal evidence, scoped approval and partial recovery",
+      "scenario": "Investigate competing incident hypotheses, perform one approved remediation and verify remaining symptoms.",
+      "goals": [
+        "Reject weak correlation using matched evidence.",
+        "Gate sensitive diagnostics and actions deterministically.",
+        "Reopen hypotheses after partial recovery."
+      ],
+      "opening_question": "A remediation succeeds and database latency recovers, but checkout/API failures remain. What state transition is justified?",
+      "design_questions": [
+        {
+          "question": "What makes deployment timing weaker evidence than a matched cohort comparison?",
+          "hint": "Versions can share an incident without causing it.",
+          "review_criteria": "Compare equivalent cohorts and windows before attributing causation."
+        },
+        {
+          "question": "Which immutable fields must bind human approval to one allowed action?",
+          "hint": "An approval cannot authorize a neighboring action or snapshot.",
+          "review_criteria": "Bind incident, snapshot, observation, exact action, decision and expiry."
+        },
+        {
+          "question": "What evidence distinguishes action completion, subsystem recovery and incident resolution?",
+          "hint": "Measure effects independently across sustained windows.",
+          "review_criteria": "Verify both subsystem and user-facing symptoms; reopen investigation after partial recovery."
+        },
+        {
+          "question": "When should diagnosis escalate instead of inventing another local remediation?",
+          "hint": "Supported causes do not create authorization.",
+          "review_criteria": "Escalate remaining evidence-backed issues beyond available capabilities or approval."
+        }
+      ],
+      "output_contract": "Dictionary: incident/snapshot, hypothesis evidence, authorization, recovery, state history and counts.",
+      "environment": "core/incident_tools.py",
+      "test_mode": "mixed",
+      "definition": "challenges/014_multi_cause_incident_diagnosis.json",
+      "solution": "src/agentic_code_bench/solutions/challenge_014_multi_cause_incident_diagnosis.py",
+      "test": "tests/challenges/test_challenge_014_multi_cause_incident_diagnosis.py",
+      "prompt": "learning/challenges/014_multi_cause_incident_diagnosis.md"
+    },
+    {
+      "number": "015",
+      "title": "Cost-Aware Diagnostic Planning",
+      "concept": "Marginal information value and enforced budgets",
+      "scenario": "Investigate checkout failures with six credits and diagnostics that differ in cost and coverage.",
+      "goals": [
+        "Select evidence adaptively instead of following a fixed sequence.",
+        "Compare sampling, scope and source before treating observations as contradictory.",
+        "Reserve credits atomically and reconcile duplicates safely."
+      ],
+      "opening_question": "Traces show payment 429s. A paid provider diagnostic might summarize the same records or provide independent complete counters. What must its catalog entry reveal before you spend?",
+      "design_questions": [
+        {
+          "question": "What distinguishes new information from an expensive duplicate?",
+          "hint": "Coverage, source and the unresolved question matter more than detail.",
+          "review_criteria": "Compare scope, source, sampling, window, freshness and marginal decision value."
+        },
+        {
+          "question": "How do you reconcile sampled failures with normal global provider metrics?",
+          "hint": "An aggregate can hide an affected cohort.",
+          "review_criteria": "Align cohorts and metric definitions before declaring contradiction; preserve genuine conflicts."
+        },
+        {
+          "question": "Credits are reserved, a service commits, and its response is lost. How do you recover without a second charge?",
+          "hint": "A key must be bound to a stable operation identity.",
+          "review_criteria": "Application owns incident/snapshot/scope/diagnostic identity, reservation ledger and service idempotency."
+        },
+        {
+          "question": "When should the agent stop with credits remaining, and how should cheaper paths be graded?",
+          "hint": "Unspent credits and unresolved uncertainty alone are not enough.",
+          "review_criteria": "Continue only for useful affordable evidence; compare quality and coverage before cost."
+        }
+      ],
+      "output_contract": "Dictionary: evidence, hypotheses, limitations, ledger, operations, steps, stopping reason and counts.",
+      "environment": "core/diagnostic_tools.py",
+      "test_mode": "mixed",
+      "definition": "challenges/015_cost_aware_diagnostic_planning.json",
+      "solution": "src/agentic_code_bench/solutions/challenge_015_cost_aware_diagnostic_planning.py",
+      "test": "tests/challenges/test_challenge_015_cost_aware_diagnostic_planning.py",
+      "prompt": "learning/challenges/015_cost_aware_diagnostic_planning.md"
+    }
+  ]
+}

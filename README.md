@@ -6,6 +6,41 @@ Read a problem, implement agent behavior, run its evaluator, understand failures
 
 This is an early-stage repository, not a hosted submission platform. **Challenges 001-015 are implemented.**
 
+## Reference and practice branches
+
+| Branch | Purpose |
+| --- | --- |
+| `main` | Complete reference implementations, challenge definitions, tools and evaluators |
+| `learner` | Unfinished solution modules, working simulated tools, and guided practice |
+
+For a fresh start, switch to `learner`, create your own learning branch, and read
+[the learning guide](learning/README.md). The portable [coach prompt](learning/COACH.md)
+and 15 individual lesson prompts help a coding assistant ask substantive design
+questions, give staged hints, review your implementation and document learning.
+No assistant or IDE integration is required beyond reading files or pasting text.
+
+The learner branch retains public evaluators and fixtures. It is not a secure
+hidden-answer exam: `main` and Git history are visible. Keep personal solutions
+on your own branch. Real-model tests may cost money and require explicit opt-in
+on the learner edition. Neither branch distributes credentials or environments;
+`.env.example` is a blank configuration template.
+
+Maintainers commit on `main`, then generate a separate learner release:
+
+```powershell
+python scripts/learner_release.py --branch learner
+# Later releases from a clean, committed main checkout:
+python scripts/learner_release.py --branch learner --refresh
+```
+
+The script uses a temporary worktree, preserves solution interfaces, stubs every
+solution function, records the source commit, checks lesson coverage, and refuses
+to overwrite a checked-out or personally modified learner branch. It preserves
+prior release history, leaves this checkout on `main`, and never pushes. Source
+and learner commits are deliberate separate steps; no Git hook silently resets
+someone's work after an ordinary commit.
+
+
 ## Purpose
 
 ```text
@@ -14,7 +49,7 @@ Read problem -> Write code -> Run -> Evaluate -> Understand failures -> Fix -> R
 
 The progression is inspired by function-calling benchmarks such as Berkeley Function Calling Leaderboard (BFCL). We create our own small, understandable, executable challenges, not copies of external datasets. External benchmark adapters may come later; this is not currently a GAIA-solving agent.
 
-This must not become a passive tutorial, a collection of completed agent implementations, or a generic runtime framework. Implementing the behavior is part of the learner's challenge.
+The reference edition explains completed implementations; the learner edition makes the behavior an exercise. Both stay code-first rather than introducing a generic runtime framework. Learners can write code themselves or design the system and review assistant-generated code.
 
 ## Repository and architecture
 
@@ -34,6 +69,7 @@ challenges/
     012_approval_invalidation.json       Stale-approval challenge
     013_untrusted_invoice_policy.json    Policy-gated invoice challenge
     014_multi_cause_incident_diagnosis.json  Evidence-based incident challenge
+    015_cost_aware_diagnostic_planning.json  Budget-constrained planning challenge
     README.md                            Challenge-directory documentation
 src/agentic_code_bench/
     core/
@@ -47,6 +83,7 @@ src/agentic_code_bench/
         ticket_tools.py                  Local versioned-ticket simulation
         invoice_tools.py                 Trusted invoice-review environment
         incident_tools.py                Trusted incident-diagnosis environment
+        diagnostic_tools.py              Credit ledger and diagnostic simulation
     solutions/
         challenge_001_single_tool.py     Independent challenge implementation
         challenge_002_tool_selection.py  Tool-selection implementation
@@ -62,6 +99,7 @@ src/agentic_code_bench/
         challenge_012_approval_invalidation.py  Approval-invalidation implementation
         challenge_013_untrusted_invoice_policy.py  Policy-gated invoice implementation
         challenge_014_multi_cause_incident_diagnosis.py  Incident-diagnosis implementation
+        challenge_015_cost_aware_diagnostic_planning.py  Cost-aware planning implementation
 tests/challenges/
     test_challenge_001_single_tool.py     Independent challenge evaluator
     test_challenge_002_tool_selection.py  Tool-selection and execution evaluator
@@ -77,6 +115,7 @@ tests/challenges/
     test_challenge_012_approval_invalidation.py  Offline approval evaluator
     test_challenge_013_untrusted_invoice_policy.py  Offline invoice-policy evaluator
     test_challenge_014_multi_cause_incident_diagnosis.py  Incident evaluator
+    test_challenge_015_cost_aware_diagnostic_planning.py  Budget and live-agent evaluator
 pyproject.toml                           Dependencies, packaging, check configuration
 uv.lock                                  Locked dependencies
 .env.example                             Credential configuration template
@@ -585,7 +624,7 @@ uv run mypy src
 
 Without uv, run the corresponding commands inside your activated environment.
 
-**Challenges 001-007 and Challenges 013-014 include live model integration tests.**
+**Challenges 001-007 and Challenges 013-015 include live model integration tests.**
 They need network access, a valid API key, and access to the configured model,
 and may incur API charges. Expected results are deterministic, but live model
 decisions are not guaranteed. Running the full suite therefore includes live
@@ -597,7 +636,7 @@ model calls. Challenges 008-012 have offline evaluators.
 - The executor returns the first function call. It does not execute all calls or enforce exactly one call.
 - A response with no function call causes the solution to raise `RuntimeError`.
 - Challenge implementations intentionally repeat orchestration rather than sharing a generic runtime.
-- Tracing and token/cost tracking are not implemented.
+- There is no shared tracing system. Advanced solutions log observable model responses and usage; Challenge 015 also enforces simulated diagnostic credits.
 - Challenge 010 uses isolated in-memory state rather than a persistent ledger or external payment provider.
 - Challenge 011 uses local service simulations rather than real travel providers.
 - Challenge 012 uses a local provider state machine rather than a real ticket platform.
