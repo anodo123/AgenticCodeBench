@@ -1,50 +1,30 @@
+# ruff: noqa: F401
+"""Challenge 001: Single Tool (learner scaffold).
+
+Question:
+Find the area of a triangle with a base of 10 units and height of 5 units.
+
+Learning goals:
+Separate schema availability from an actual function call.
+Dispatch and execute returned arguments locally.
+Return the required numeric type from real execution.
+
+Output contract:
+Exact numeric result and type, produced by the selected tool.
+
+Design guidance: learning/challenges/001_single_tool.md
+Only public inputs may reach the model; expected is evaluator-only."""
 from pathlib import Path
 from typing import Any
-
 from agentic_code_bench.core.challenge import load_challenge
 from agentic_code_bench.core.model import call_openai_model
 from agentic_code_bench.core.tool_execution import execute_tool_call
-
-CHALLENGE_PATH = (
-    Path(__file__).resolve().parents[3]
-    / "challenges"
-    / "001_single_tool.json"
-)
-
+CHALLENGE_PATH = Path(__file__).resolve().parents[3] / 'challenges' / '001_single_tool.json'
 
 def format_output(value: Any) -> Any:
-    if isinstance(value, float) and value.is_integer():
-        return int(value)
+    """Implement after the lesson design discussion."""
+    raise NotImplementedError('Challenge 001: implement format_output after reviewing learning/challenges/001_single_tool.md')
 
-    return value
-
-
-def solve(model: str | None = None) -> int | float:
-    challenge = load_challenge(CHALLENGE_PATH)
-
-    response = call_openai_model(
-        messages=challenge["messages"],
-        tools=challenge["tools"],
-        model=model,
-    )
-
-    tool_execution = execute_tool_call(response)
-
-    if tool_execution is None:
-        raise RuntimeError("Model did not call any tool")
-
-    result = format_output(tool_execution["result"])
-
-    return result
-
-
-if __name__ == "__main__":
-    import pytest
-
-    test_path = (
-        Path(__file__).resolve().parents[3]
-        / "tests"
-        / "challenges"
-        / "test_challenge_001_single_tool.py"
-    )
-    raise SystemExit(pytest.main([str(test_path), "-v"]))
+def solve(model: str | None=None) -> int | float:
+    """Implement after the lesson design discussion."""
+    raise NotImplementedError('Challenge 001: implement solve after reviewing learning/challenges/001_single_tool.md')
